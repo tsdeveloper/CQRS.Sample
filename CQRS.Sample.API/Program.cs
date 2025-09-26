@@ -1,3 +1,4 @@
+using CQRS.Sample.Application.Services.Emails;
 using CQRS.Sample.Application.Services.Products;
 using CQRS.Sample.Infrastructure.Data;
 using CQRS.Sample.Infrastructure.Persistence;
@@ -9,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(CQRS.Sample.Application.AssemblyReference).Assembly));
 builder.Services.AddScoped<IProductCreationValidator, ProductCreationValidator>();
+builder.Services.AddScoped<IEmailService, FakeEmailService>();
 
 builder.Services.AddDbContext<IApplicationDbContext, ApplicationDbContext>(options =>
     options.UseInMemoryDatabase("CQRSDb")

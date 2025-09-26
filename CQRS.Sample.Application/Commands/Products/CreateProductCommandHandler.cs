@@ -4,6 +4,7 @@ using CQRS.Sample.Application.Queries.Products;
 using CQRS.Sample.Application.Services.Products;
 using CQRS.Sample.Application.Shared;
 using CQRS.Sample.Domain.Entities;
+using CQRS.Sample.Domain.Events.Products;
 using CQRS.Sample.Infrastructure.Data;
 using MediatR;
 
@@ -14,11 +15,13 @@ internal sealed class CreateProductCommandHandler : IRequestHandler<CreateProduc
     private readonly IApplicationDbContext _context;
     private readonly IMediator _sender;
     private readonly IProductCreationValidator _validator;
-    public CreateProductCommandHandler(IApplicationDbContext context, IMediator sender, IProductCreationValidator validator)
+    private readonly IPublisher _publisher;
+    public CreateProductCommandHandler(IApplicationDbContext context, IMediator sender, IProductCreationValidator validator, IPublisher publisher)
     {
         _context = context;
         _sender = sender;
         _validator = validator;
+        _publisher = publisher;
     }
 
     public async Task<Either<int, Error>> Handle(CreateProductCommand request, CancellationToken cancellationToken)
@@ -36,7 +39,9 @@ internal sealed class CreateProductCommandHandler : IRequestHandler<CreateProduc
 
                 await _context.Products.AddAsync(product, cancellationToken);
                 await _context.SaveChangesAsync(cancellationToken);
-            
+                
+                await _publisher.Publish(new ProductCreatedEvent(product), cancellationToken);
+
                 return product.Id;
             },
             error => Task.FromResult<Either<int, Error>>(error));
