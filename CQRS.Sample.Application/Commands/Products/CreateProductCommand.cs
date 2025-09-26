@@ -6,4 +6,4 @@ namespace CQRS.Sample.Application.Commands.Products;
 public sealed record CreateProductCommand(
     string Name,
     string Sku,
-    decimal Price) : IRequest<Either<Guid, Error>>;
+    decimal Price) : IRequest<Either<int, Error>>;

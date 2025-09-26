@@ -1,6 +1,14 @@
-@CQRS.Sample_HostAddress = http://localhost:5102
-
-GET {{CQRS.Sample_HostAddress}}/weatherforecast/
+GET {{Host_API}}/api/Products/1
 Accept: application/json
 
 ###
+
+POST {{Host_API}}/api/Products
+Accept: application/json   
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "price": 19.99,
+    "sku": "product-001"
+}

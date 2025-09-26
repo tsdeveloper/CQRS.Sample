@@ -2,7 +2,7 @@
 
 public class Product
 {
-    public Guid Id { get; private set; }
+    public int Id { get; private set; }
     public string Name { get; private set; }
     public string Sku { get; private set; }
     public decimal Price { get; private set; }
@@ -10,11 +10,11 @@ public class Product
     // Construtor privado para EF Core e um factory method para criação controlada
     private Product() { }
 
-    public static Product Create(string name, string sku, decimal price)
+    public static Product Create(int id, string name, string sku, decimal price)
     {
         return new Product
         {
-            Id = Guid.NewGuid(),
+            Id = id,
             Name = name,
             Sku = sku,
             Price = price

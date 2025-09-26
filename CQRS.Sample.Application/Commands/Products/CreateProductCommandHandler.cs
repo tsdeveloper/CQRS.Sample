@@ -5,7 +5,7 @@ using MediatR;
 
 namespace CQRS.Sample.Application.Commands.Products;
 
-internal sealed class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Either<Guid, Error>>
+internal sealed class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Either<int, Error>>
 {
     private readonly IApplicationDbContext _context;
 
@@ -14,7 +14,7 @@ internal sealed class CreateProductCommandHandler : IRequestHandler<CreateProduc
         _context = context;
     }
 
-    public async Task<Either<Guid, Error>> Handle(CreateProductCommand request, CancellationToken cancellationToken)
+    public async Task<Either<int, Error>> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
         if (request.Price <= 0)
         {
