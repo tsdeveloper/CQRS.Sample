@@ -14,8 +14,8 @@ public class ProductsController : ApiControllerBase
       _sender = sender;
    }
 
-   [HttpGet("{id:guid}")]
-   public async Task<IActionResult> GetProductById(Guid id)
+   [HttpGet("{id:int}")]
+   public async Task<IActionResult> GetProductById(int id)
    {
       var query = new GetProductByIdQuery(id);
       var result = await _sender.Send(query);
